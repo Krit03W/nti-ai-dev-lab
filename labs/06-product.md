@@ -25,7 +25,7 @@
 ## ขั้นที่ 1 — Fork แล้วเตรียม repo กลุ่ม
 
 ```bash
-gh repo fork Krit03W/sti-ai-dev-lab --clone --remote
+gh repo fork Krit03W/nti-ai-dev-lab --clone --remote
 ```
 
 ทำงานบน branch ของกลุ่ม:

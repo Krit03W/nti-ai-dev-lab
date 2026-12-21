@@ -1,4 +1,4 @@
-# STI AI Dev Lab — คู่มือ Lab สำหรับทีม Dev
+# NTI AI Dev Lab — คู่มือ Lab สำหรับทีม Dev
 
 คู่มือ Lab ประกอบการอบรม **"AI สำหรับทีม Dev"** (Onsite 2 วัน) ทุก Lab ใช้ project ตัวอย่างเดียวกันคือ [`sample-project/`](sample-project/) ร้านค้าออนไลน์จำลองชื่อ **demo-shop** จึงเห็นภาพต่อกันทั้งหมด ตั้งแต่เรียกโมเดล แก้บั๊ก ทำเอกสาร ทำสไลด์ ทำคลิป จนถึงทำ Product และเว็บที่ deploy จริง
 
@@ -55,11 +55,11 @@ sample-project/
 ## เริ่มเลย
 
 ```bash
-git clone https://github.com/Krit03W/sti-ai-dev-lab.git
+git clone https://github.com/Krit03W/nti-ai-dev-lab.git
 ```
 
 ```bash
-cd sti-ai-dev-lab/sample-project && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+cd nti-ai-dev-lab/sample-project && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ```
 
 แล้วทำตาม [Lab 00](labs/00-setup.md)

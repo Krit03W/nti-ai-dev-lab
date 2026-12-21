@@ -17,11 +17,11 @@
 ## 2. ดึง repo และติดตั้ง
 
 ```bash
-git clone https://github.com/Krit03W/sti-ai-dev-lab.git
+git clone https://github.com/Krit03W/nti-ai-dev-lab.git
 ```
 
 ```bash
-cd sti-ai-dev-lab/sample-project
+cd nti-ai-dev-lab/sample-project
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

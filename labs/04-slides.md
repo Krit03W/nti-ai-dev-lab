@@ -43,7 +43,7 @@
 ใน Claude (ที่เปิด Canva connector แล้ว):
 
 ```
-สร้าง presentation ใน Canva จากเนื้อหา docs/slides-outline.md ใช้ brand kit ของ STI
+สร้าง presentation ใน Canva จากเนื้อหา docs/slides-outline.md ใช้ brand kit ของ NTI
 ```
 
 ปรับใน Canva ต่อเองได้ทันที
