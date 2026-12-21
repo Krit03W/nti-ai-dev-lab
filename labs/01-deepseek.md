@@ -23,7 +23,7 @@ API เป็นแบบ OpenAI-compatible ทุกอย่างวิ่ง
 ```
 DEEPSEEK_BASE_URL=https://<gateway ของบริษัท>/v1
 DEEPSEEK_API_KEY=<key ของคุณ>
-DEEPSEEK_MODEL=DeepSeek-V4.1-Flash-1017
+DEEPSEEK_MODEL=deepseek-v4.1-flash-1017
 ```
 
 ## ขั้นที่ 2 — เช็กการเชื่อมต่อ
@@ -62,9 +62,9 @@ Claude Code คุยกับ gateway ได้โดยตรง ตั้ง�
 ```bash
 export ANTHROPIC_BASE_URL=https://<gateway ของบริษัท>
 export ANTHROPIC_API_KEY=<key ของคุณ>
-export ANTHROPIC_MODEL=DeepSeek-V4.1-Flash-1017
-export ANTHROPIC_DEFAULT_SONNET_MODEL=DeepSeek-V4.1-Flash-1017
-export ANTHROPIC_DEFAULT_HAIKU_MODEL=DeepSeek-V4.1-Flash-1017
+export ANTHROPIC_MODEL=deepseek-v4.1-flash-1017
+export ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4.1-flash-1017
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=deepseek-v4.1-flash-1017
 claude
 ```
 
