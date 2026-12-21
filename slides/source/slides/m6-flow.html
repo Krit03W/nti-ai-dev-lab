@@ -1,0 +1,17 @@
+<section id="m6-flow" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp13" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp13)"/></svg>
+<p class="eyebrow">MODULE 6 · ทำ PRODUCT</p>
+<h2>ทุกขั้นทิ้งไฟล์หรือ issue ไว้ คนอื่นรับงานต่อได้</h2>
+<div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:20px;">
+<div class="card in" style="--i:0; padding:24px 20px;"><p class="n">1</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">grill-with-docs</p><p class="t">AI ซักจนรู้ว่าจะทำอะไร ได้ CONTEXT.md + ADR</p></div>
+<div class="card in" style="--i:1; padding:24px 20px;"><p class="n">2</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">to-spec</p><p class="t">สรุปเป็น spec พร้อม acceptance criteria</p></div>
+<div class="card in" style="--i:2; padding:24px 20px;"><p class="n">3</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">to-tickets</p><p class="t">แตกเป็น GitHub issue แบบ vertical slice</p></div>
+<div class="card in" style="--i:3; padding:24px 20px; background:#ECE9FD; border-color:#C9C1F5;"><p class="n">4</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">implement + tdd</p><p class="t">DeepSeek ทำทีละ ticket เขียนเทสต์ก่อน</p></div>
+<div class="card in" style="--i:4; padding:24px 20px; background:#FCE7DE; border-color:#F4C4B0;"><p class="n" style="color:#B2441F;">5</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">code-review</p><p class="t">Claude ตรวจ diff เทียบ spec ไม่ผ่านกลับข้อ 4</p></div>
+<div class="card in" style="--i:5; padding:24px 20px;"><p class="n">6</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">security-audit</p><p class="t">ตรวจความปลอดภัยก่อนส่งลูกค้า</p></div>
+</div>
+<p class="note">งานใหญ่ที่ยังไม่ชัด เริ่มด้วย wayfinder · ไอเดียที่ต้องพิสูจน์ใช้ prototype · backlog หลาย ticket ใช้ work-on-issues</p>
+<aside>เน้นว่านี่คือสิ่งที่ต่างจาก vibe coding: ทุกขั้นมีหลักฐานเป็นไฟล์หรือ issue ข้อ 4 ใช้ DeepSeek เพราะเป็นงานปริมาณมาก ข้อ 5 ใช้ Claude เพราะต้องคิดและตรวจ Skill เฉพาะทางที่ทีมใช้บ่อย: line-messaging-api, mcp-server-scaffold, rag-pipeline-review</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="brief" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<p class="eyebrow">MODULE 2 · เขียน BRIEF</p>
+<h2>Brief ที่ดีมี 4 ส่วน และบอกว่า “เสร็จ” คืออะไร</h2>
+<div style="display:grid; grid-template-columns:620px 1fr; gap:48px; flex:1;">
+<div style="display:flex; flex-direction:column; gap:18px;">
+<div class="card in" style="--i:0; flex:0; padding:16px 28px; gap:2px;"><p class="n" style="font-size:28px;">เป้าหมาย</p><p class="t">ต้องการผลอะไร ในประโยคเดียว</p></div>
+<div class="card in" style="--i:1; flex:0; padding:16px 28px; gap:2px;"><p class="n" style="font-size:28px;">ไฟล์ที่เกี่ยวข้อง</p><p class="t">ระบุ path ชัด ๆ ไม่ให้เดา</p></div>
+<div class="card in" style="--i:2; flex:0; padding:16px 28px; gap:2px;"><p class="n" style="font-size:28px;">ข้อห้าม</p><p class="t">อะไรห้ามแตะ ห้ามเปลี่ยน</p></div>
+<div class="card in" style="--i:3; flex:0; padding:16px 28px; gap:2px;"><p class="n" style="font-size:28px;">เสร็จคือ</p><p class="t">เช่น เทสต์ผ่าน และตอบสั้น ๆ</p></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:20px;">
+<p class="code">ds -w -a "Bash(python3 -m pytest:*)" \<br>"แก้ bug ยอดรวมติดลบใน cart/total.py<br>เมื่อมีส่วนลดซ้อน 2 ชั้น<br>ห้ามแก้ไฟล์อื่นนอกจาก cart/ และ tests/<br>เสร็จเมื่อ pytest tests/test_total.py ผ่าน<br>ตอบไม่เกิน 10 บรรทัด: แก้อะไร ทำไม"</p>
+<p class="note">กฎแบ่งงาน: ห้ามให้ 2 worker แก้ไฟล์เดียวกันพร้อมกัน และอ่าน diff ทุกครั้งก่อนบอกว่าเสร็จ</p>
+</div>
+</div>
+<aside>Lab 30 นาที: ติดตั้ง Claude-Manager ด้วย install.sh ชี้ ds ไปที่ gateway บริษัท สั่ง ds -w แก้บั๊ก 1 ตัวใน examples/demo-shop และสั่ง agyw สรุป repo งานจริงของตัวเองไม่เกิน 20 บรรทัด แล้วเทียบ brief กับเพื่อน</aside>
+</section>

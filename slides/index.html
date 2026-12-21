@@ -1,0 +1,491 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI สำหรับทีม Dev — NTI Onsite</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>* { margin:0 } body { background:#2A2C40; padding:24px 0 }
+body > section { width:1920px; height:1080px; overflow:hidden; box-sizing:border-box; position:relative; isolation:isolate; margin:0 auto 32px; transform-origin:top left }
+aside { display:none } table { width:100%; border-collapse:collapse } th, td { padding:.35em .6em; text-align:left; border-bottom:2px solid #E4E1EE }
+.hint { color:#C9C6E3; font:16px sans-serif; text-align:center; margin-bottom:16px }</style>
+<style>:root {
+  --ink: #14162B;
+  --paper: #F7F6F2;
+  --body: #4A4E69;
+  --muted: #7A7D96;
+  --violet: #6C5CE7;
+  --pink: #D9467F;
+  --coral: #E8673A;
+  --teal: #12A594;
+  --line: #E4E1EE;
+  --card: #FDFCFA;
+}
+
+body { font-family: 'Anuphan', Tahoma, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px 128px 160px;
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  counter-increment: page;
+}
+
+section.c::after {
+  content: counter(page);
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  font-size: 24px;
+  color: var(--muted);
+}
+
+h1, h2, h3 { font-family: 'Prompt', Tahoma, sans-serif; margin: 0; }
+h1 { font-size: 112px; font-weight: 700; line-height: 1.15; }
+h2 { font-size: 68px; font-weight: 600; line-height: 1.25; color: var(--ink); }
+h3 { font-size: 36px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+p { margin: 0; font-size: 28px; line-height: 1.55; color: var(--body); }
+
+.eyebrow { font-family: 'Prompt', Tahoma, sans-serif; font-size: 26px; font-weight: 600; color: var(--violet); letter-spacing: 2px; }
+.lead { font-size: 36px; line-height: 1.5; color: var(--body); }
+
+/* decoration */
+.bar { position: absolute; left: 0; top: 0; width: 1920px; height: 12px; background: linear-gradient(90deg, #6C5CE7, #D9467F, #E8673A); }
+.corner { position: absolute; right: 0; top: 0; width: 460px; height: 460px; border-radius: 0 0 0 460px; background: linear-gradient(225deg, #6C5CE7, #D9467F 60%, #E8673A); opacity: 0.13; }
+.dots { position: absolute; left: 48px; bottom: 40px; width: 220px; height: 120px; opacity: 0.5; }
+
+/* dark + gradient slides */
+section.dark { background: var(--ink); color: #F4F2FF; }
+section.dark h1, section.dark h2, section.dark h3 { color: #F7F6F2; }
+section.dark p { color: #C9C6E3; }
+section.dark .eyebrow { color: #F2A88C; }
+section.grad { background: linear-gradient(120deg, #4E3FD0, #B73A73 55%, #C9502A); color: #FFFDF8; justify-content: center; }
+section.grad h1, section.grad h2 { color: #FFFDF8; }
+section.grad p { color: #FFF1EA; }
+section.grad .eyebrow { color: #FFE2D6; }
+
+.glow { position: absolute; left: 1100px; top: 120px; width: 720px; height: 720px; border-radius: 360px; background: linear-gradient(200deg, #6C5CE7, #D9467F 55%, #E8673A); opacity: 0.35; filter: blur(20px); }
+.ring { position: absolute; left: 1380px; top: 560px; width: 360px; height: 360px; border-radius: 180px; border: 3px solid #FFFFFF; opacity: 0.25; }
+
+/* cards */
+.row { display: flex; gap: 32px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 36px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.card .tick { width: 64px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #6C5CE7, #E8673A); }
+.card .n { font-family: 'Prompt', Tahoma, sans-serif; font-size: 30px; font-weight: 700; color: var(--violet); }
+.card .t { font-size: 26px; line-height: 1.5; color: var(--body); }
+
+/* big numbers */
+.num { font-family: 'Prompt', Tahoma, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.1; color: var(--violet); }
+.num.pink { color: var(--pink); }
+.num.coral { color: #C9502A; }
+.num.teal { color: #0E8C7E; }
+.unit { font-size: 26px; color: var(--body); line-height: 1.45; }
+
+/* code */
+.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; line-height: 1.6; background: var(--ink); color: #E9E7FF; padding: 28px 36px; border-radius: 18px; }
+
+/* steps */
+.steps { margin: 0; padding-left: 48px; font-size: 30px; line-height: 1.6; color: var(--body); }
+.steps li { margin-bottom: 14px; }
+.plain { margin: 0; padding-left: 40px; font-size: 30px; line-height: 1.6; color: var(--body); }
+.plain li { margin-bottom: 12px; }
+
+.pill { font-size: 24px; font-weight: 600; color: var(--violet); background: #ECE9FD; padding: 8px 22px; border-radius: 999px; }
+.note { font-size: 24px; color: var(--muted); }
+
+/* tables */
+table.t { font-size: 26px; color: var(--body); width: 100%; }
+table.t th { color: var(--ink); background: #ECE9FD; text-align: left; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+</style>
+<script>function fit(){const s=Math.min(1,(innerWidth-32)/1920);document.querySelectorAll('body>section').forEach(e=>{e.style.transform='scale('+s+')';e.style.marginBottom=(32-1080*(1-s))+'px';e.style.marginLeft=((innerWidth-1920*s)/2)+'px'})}
+addEventListener('resize',fit);addEventListener('DOMContentLoaded',fit);
+addEventListener('keydown',e=>{const L=[...document.querySelectorAll('body>section')];const y=scrollY;let i=L.findIndex(s=>s.getBoundingClientRect().top>5);if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();(L[i]||L.at(-1)).scrollIntoView({behavior:'smooth'})}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();const c=L.filter(s=>s.getBoundingClientRect().top<-5);(c.at(-2)||c.at(-1)||L[0]).scrollIntoView({behavior:'smooth'})}});</script>
+</head><body><p class="hint">AI สำหรับทีม Dev — NTI Onsite · 25 สไลด์ · ลูกศรซ้าย/ขวาเพื่อเลื่อน · speaker notes อยู่ใน speaker-notes.md</p>
+<section id="cover" class="dark" lang="th" data-transition="fade" style="justify-content:center;">
+<div class="glow"></div>
+<div class="ring"></div>
+<div class="bar"></div>
+<p class="eyebrow in" style="--i:0">NTI · ONSITE TRAINING</p>
+<h1 class="in" style="--i:1; width:1150px;">AI สำหรับทีม Dev</h1>
+<p class="lead in" style="--i:2; width:1050px; color:#C9C6E3;">ทำงานกับ DeepSeek ที่ host เองบน B200 คู่กับ Claude และ Codex ตั้งแต่โค้ด เอกสาร สไลด์ คลิป ไปจนถึง Product</p>
+<p class="pill in" style="--i:3; align-self:flex-start; background:#2A2C4A; color:#F2A88C;">หลักสูตร 2 วัน · 7 Module · ลงมือทุก Module</p>
+<aside>เปิดการอบรม แนะนำตัวผู้สอน แล้วถามผู้เข้าอบรมว่าตอนนี้ใช้ AI ทำอะไรอยู่บ้าง ให้ยกมือ: ใครใช้ทุกวัน ใครเคยลอง ใครยังไม่เคย ใช้คำตอบปรับความเร็วของ Module 1</aside>
+</section>
+<section id="outcomes" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp1" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp1)"/></svg>
+<p class="eyebrow">จบ 2 วันนี้</p>
+<h2 style="width:1300px;">ทุกคนทำได้ 5 อย่าง กับงานจริงของตัวเอง</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card in" style="--i:0"><div class="tick"></div><p class="n">01</p><p class="t">เรียก DeepSeek ของบริษัทได้เอง ทั้งผ่าน API และ Claude Code</p></div>
+<div class="card in" style="--i:1"><div class="tick"></div><p class="n">02</p><p class="t">เขียน brief สั่ง AI แล้วตรวจผลเป็น: อ่าน diff รันเทสต์</p></div>
+<div class="card in" style="--i:2"><div class="tick"></div><p class="n">03</p><p class="t">ทำเอกสาร Dev และรายงานส่งมอบงานเป็น PDF ได้ในรอบเดียว</p></div>
+<div class="card in" style="--i:3"><div class="tick"></div><p class="n">04</p><p class="t">ทำสไลด์และคลิปอธิบายงานเอง ไม่ต้องรอฝ่ายกราฟิก</p></div>
+<div class="card in" style="--i:4"><div class="tick"></div><p class="n">05</p><p class="t">พาไอเดียไปถึง Product และเว็บที่ deploy จริง</p></div>
+</div>
+<aside>ย้ำว่าทั้ง 5 ข้อวัดผลได้ตอนจบวันที่ 2: ทุกคนต้องมีผลงานของตัวเองอย่างน้อย 1 ชิ้นต่อข้อ ไม่ใช่แค่ดูสาธิต</aside>
+</section>
+<section id="agenda" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp2" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp2)"/></svg>
+<p class="eyebrow">ตาราง 2 วัน</p>
+<h2>วันแรกสร้างฐาน วันที่สองใช้กับงานทุกสาย</h2>
+<div class="grid2">
+<div class="card in" style="--i:0; gap:18px;">
+<p class="pill" style="align-self:flex-start;">วันที่ 1 · DeepSeek และ Product</p>
+<p class="t"><b>09.15</b> · Module 1 AI เบื้องต้น + DeepSeek บน B200</p>
+<p class="t"><b>11.15</b> · กติกาความปลอดภัยและข้อมูล</p>
+<p class="t"><b>13.00</b> · Module 2 Manager-Worker และ Skill</p>
+<p class="t"><b>14.15</b> · Module 6 ทำ Product (Lab กลุ่ม)</p>
+<p class="t"><b>16.00</b> · นำเสนอผลกลุ่ม</p>
+</div>
+<div class="card in" style="--i:1; gap:18px;">
+<p class="pill" style="align-self:flex-start; background:#FCE7DE; color:#B2441F;">วันที่ 2 · เอกสาร สื่อ และเว็บ</p>
+<p class="t"><b>09.00</b> · Module 3 เอกสาร Dev และรายงาน</p>
+<p class="t"><b>10.30</b> · Module 4 สไลด์ (Canva, Figma)</p>
+<p class="t"><b>11.15</b> · Module 7 ทำเว็บไซต์</p>
+<p class="t"><b>13.00</b> · Module 5 ทำคลิปวิดีโอ</p>
+<p class="t"><b>14.30</b> · วางแผนใช้ AI กับงานจริง 2 สัปดาห์</p>
+</div>
+</div>
+<aside>ถ้าได้ Onsite แค่วันเดียว ใช้ตารางวันที่ 1 แล้วสาธิต Module 3 ถึง 5 แทนการทำ Lab</aside>
+</section>
+<section id="m1-divider" class="grad" lang="th" data-transition="fade">
+<div class="ring" style="left:1260px; top:180px; width:520px; height:520px; border-radius:260px;"></div>
+<div class="ring" style="left:1460px; top:560px;"></div>
+<p class="eyebrow">MODULE 1 · 2 ชั่วโมง</p>
+<h1 style="width:1200px;">AI เบื้องต้น และ DeepSeek บน B200</h1>
+<p class="lead" style="width:1000px; color:#FFF1EA;">เข้าใจว่า LLM ทำงานยังไง แล้วเรียกโมเดลของบริษัทได้ก่อนพักเที่ยง</p>
+<aside>Module นี้แบ่ง 4 ช่วง: พื้นฐาน 30 นาที รู้จักโมเดล 30 นาที เหตุผลที่ host เอง 20 นาที และ Lab 40 นาที</aside>
+</section>
+<section id="llm-basics" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp3" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp3)"/></svg>
+<p class="eyebrow">1.1 · พื้นฐานที่ต้องรู้</p>
+<h2>LLM เก่งภาษาและโค้ด แต่ไม่รู้ว่าตัวเองไม่รู้</h2>
+<div class="grid2" style="flex:1;">
+<div class="card in" style="--i:0"><div class="tick"></div><h3>Token และ Context</h3><p class="t">หน่วยที่โมเดลอ่านและคิดเงิน DeepSeek ของเรารับได้ 1M token พอใส่ทั้ง repo ขนาดกลาง</p></div>
+<div class="card in" style="--i:1"><div class="tick"></div><h3>โหมดคิด กับ ไม่คิด</h3><p class="t">ดึงข้อมูลใช้โหมดไม่คิด งานวิเคราะห์ยากค่อยเปิดโหมดคิด เพราะกิน token มากกว่า</p></div>
+<div class="card in" style="--i:2"><div class="tick"></div><h3>Agent และ MCP</h3><p class="t">Agent คือ LLM ที่เรียก tool ได้ (อ่านไฟล์ รันคำสั่ง เรียก API) MCP คือมาตรฐานเสียบ tool</p></div>
+<div class="card in" style="--i:3"><div class="tick"></div><h3>Skill</h3><p class="t">ไฟล์ SKILL.md ที่สอนวิธีทำงานเฉพาะเรื่อง เขียนครั้งเดียว ใช้ได้ทั้งทีม</p></div>
+</div>
+<aside>30 นาที ให้ยกตัวอย่างจากงานบริษัททุกการ์ด เช่น context 1M คือใส่เอกสาร TOR ทั้งเล่มพร้อมโค้ดได้ MCP คือ krit-mcp-vision ที่ทำให้ Claude อ่านภาพผ่าน Qwen</aside>
+</section>
+<section id="deepseek-numbers" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp4" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp4)"/></svg>
+<p class="eyebrow">1.2 · DeepSeek V4.1 Flash ที่เรา host</p>
+<h2>ถูก เร็ว และเขียนโค้ดเก่ง เหมาะเป็นแรงงานหลัก</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card in" style="--i:0; justify-content:center;"><p class="num">552B</p><p class="unit">MoE ใช้จริงแค่ 8B ตอนอ่าน และ 16B ตอนตอบ</p></div>
+<div class="card in" style="--i:1; justify-content:center;"><p class="num pink">1M</p><p class="unit">token ต่อ context</p></div>
+<div class="card in" style="--i:2; justify-content:center;"><p class="num coral">~207</p><p class="unit">tokens ต่อวินาที (Artificial Analysis)</p></div>
+<div class="card in" style="--i:3; justify-content:center;"><p class="num teal">90.6</p><p class="unit">Terminal-Bench 2.1 · DeepSWE 74–77</p></div>
+</div>
+<p class="note">รับข้อความและรูปภาพได้ ไม่รับเสียงหรือวิดีโอ ไม่สร้างภาพ · License MIT ใช้เชิงพาณิชย์ได้ · benchmark มาจาก DeepSeek และเว็บรอง ยังไม่มีผลภาษาไทย</p>
+<aside>ตัวเลขทั้งหมดมาจากรายงานวิจัยภายใน "ใช้ DeepSeek V4.1 Flash ทำอะไรได้บ้าง" (12 พ.ย. 2026) ย้ำว่าภาษาไทยเราต้องวัดเอง ซึ่งคือ Lab ท้าย Module</aside>
+</section>
+<section id="hallucination" class="dark c" lang="th" style="justify-content:center;">
+<div class="glow" style="left:1240px; top:260px; width:560px; height:560px; border-radius:280px; opacity:0.28;"></div>
+<div class="bar"></div>
+<p class="eyebrow">ข้อควรระวังใหญ่ที่สุด</p>
+<p class="num" style="font-size:220px; color:#F2A88C;">96.5%</p>
+<h2 style="width:1200px;">อัตราตอบมั่วเมื่อถามความรู้ทั่วไป</h2>
+<p class="lead" style="width:1150px; color:#C9C6E3;">อย่าให้ DeepSeek ตอบจากความจำ ป้อนข้อมูลให้ หรือให้มันเรียก tool และมีโค้ด เทสต์ หรือคนยืนยันอีกชั้นเสมอ</p>
+<aside>ตัวเลขคือ AA-Omniscience Hallucination Rate จาก Artificial Analysis ถามห้องว่า "ถ้ามันมั่วขนาดนี้ ทำไมยังใช้ได้?" คำตอบ: งานเราแทบทั้งหมดป้อนข้อมูลให้มันอยู่แล้ว เช่น โค้ด เอกสาร แชท</aside>
+</section>
+<section id="architecture" class="c" lang="th" style="gap:32px;">
+<div class="bar"></div>
+<p class="eyebrow">1.3 · สถาปัตยกรรม</p>
+<h2 style="font-size:56px;">ข้อมูลลูกค้าอยู่ใน server บริษัท คลาวด์ได้แค่โค้ดที่ไม่ลับ</h2>
+<div style="position:relative; width:1664px; height:560px;">
+<div style="position:absolute; left:0; top:170px; width:1000px; height:310px; box-sizing:border-box; background:#ECE9FD; border-radius:24px; padding:20px 32px;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:26px; font-weight:600; color:#4E3FD0;">Server บริษัท (on-prem)</p></div>
+<div style="position:absolute; left:1064px; top:170px; width:600px; height:310px; box-sizing:border-box; border:2px dashed #B9B5CC; border-radius:24px; padding:20px 32px;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:26px; font-weight:600; color:#7A7D96;">คลาวด์ (Subscription)</p></div>
+<div style="position:absolute; left:582px; top:0; width:500px; height:110px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; padding:16px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:30px; font-weight:600; color:#14162B;">เครื่อง Dev</p><p style="font-size:24px;">Claude Code · Codex CLI · Python</p></div>
+<div style="position:absolute; left:32px; top:250px; width:280px; height:180px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; gap:6px;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:28px; font-weight:600; color:#14162B;">LiteLLM</p><p style="font-size:24px; line-height:1.4;">gateway · key ต่อคน · rate-limit · usage</p></div>
+<div style="position:absolute; left:352px; top:250px; width:280px; height:180px; box-sizing:border-box; background:linear-gradient(135deg, #5B4BDB, #B73A73); border-radius:20px; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; gap:6px;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:28px; font-weight:600; color:#FFFDF8;">DeepSeek V4.1</p><p style="font-size:24px; line-height:1.4; color:#FFF1EA;">Flash · MoE 552B · 1M token</p></div>
+<div style="position:absolute; left:672px; top:250px; width:280px; height:180px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; gap:6px;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:28px; font-weight:600; color:#14162B;">GPU B200</p><p style="font-size:24px; line-height:1.4;">หลายใบ · HBM3e ~192 GB ต่อใบ</p></div>
+<div style="position:absolute; left:1096px; top:250px; width:260px; height:180px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; gap:6px;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:28px; font-weight:600; color:#14162B;">Claude</p><p style="font-size:24px; line-height:1.4;">วางแผน · review · debug</p></div>
+<div style="position:absolute; left:1376px; top:250px; width:260px; height:180px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; padding:20px 24px; display:flex; flex-direction:column; justify-content:center; gap:6px;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:28px; font-weight:600; color:#14162B;">Codex</p><p style="font-size:24px; line-height:1.4;">โค้ดยาก · อ่านและสร้างภาพ</p></div>
+<p style="position:absolute; left:250px; top:126px; width:420px; font-size:24px; color:#4E3FD0; font-weight:600;">ข้อมูลลูกค้า + โค้ด</p>
+<p style="position:absolute; left:1010px; top:126px; width:300px; font-size:24px; color:#7A7D96;">เฉพาะโค้ดที่ไม่ลับ</p>
+<p style="position:absolute; left:1064px; top:500px; width:600px; font-size:24px; color:#B2441F; font-weight:600;">ห้ามส่งข้อมูลลูกค้าหรือ API key ขึ้นคลาวด์</p>
+<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="1" height="1" aria-hidden="true"><defs><marker id="a9440" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6C5CE7"/></marker></defs><path d="M700.0 110.0 V180.0 H172.0 V248.0" fill="none" stroke="#6C5CE7" stroke-width="3" marker-end="url(#a9440)"/></svg>
+<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="1" height="1" aria-hidden="true"><defs><marker id="a9338" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9A97B0"/></marker></defs><path d="M964.0 110.0 V180.0 H1226.0 V248.0" fill="none" stroke="#9A97B0" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#a9338)"/></svg>
+<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="1" height="1" aria-hidden="true"><defs><marker id="a9440" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6C5CE7"/></marker></defs><path d="M312.0 340.0 L350.0 340.0" fill="none" stroke="#6C5CE7" stroke-width="3" marker-end="url(#a9440)"/></svg>
+<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="1" height="1" aria-hidden="true"><defs><marker id="a9440" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6C5CE7"/></marker></defs><path d="M632.0 340.0 L670.0 340.0" fill="none" stroke="#6C5CE7" stroke-width="3" marker-end="url(#a9440)"/></svg>
+</div>
+<aside>อธิบายตามลูกศร: ทุกคำขอที่มีข้อมูลลูกค้าวิ่งผ่าน gateway ไป DeepSeek ในบริษัทเท่านั้น gateway แยก key ต่อคน ตั้ง rate-limit และดู usage ได้ แนวเดียวกับ ModelHarbor ส่วน Claude และ Codex บนคลาวด์รับแค่โค้ดที่ไม่มีข้อมูลลับ ตัวเลข 192 GB ต่อใบเป็นค่าประมาณ ให้ยืนยันจำนวนการ์ดจริงก่อนสอน</aside>
+</section>
+<section id="why-b200" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp6" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp6)"/></svg>
+<p class="eyebrow">1.3 · ทำไม host เองบน B200</p>
+<h2>ข้อมูลไม่ออกนอกบ้าน และใช้ได้ไม่อั้น</h2>
+<div class="grid3" style="flex:1;">
+<div class="card in" style="--i:0"><div style="width:56px;height:56px;border-radius:28px;background:#6C5CE7;opacity:.85"></div><h3>ข้อมูลอยู่ในบริษัท</h3><p class="t">ข้อมูลลูกค้าและเอกสารภาครัฐไม่ออกนอกบริษัท ตอบโจทย์ TOR ที่ห้ามส่งข้อมูลออก</p></div>
+<div class="card in" style="--i:1"><div style="width:56px;height:56px;border-radius:28px;background:#D9467F;opacity:.85"></div><h3>ไม่คิดเงินต่อ token</h3><p class="t">สรุปเอกสาร ตรวจคำขอ รันเทสต์ซ้ำ ได้ปริมาณมากโดยไม่ต้องห่วงบิล</p></div>
+<div class="card in" style="--i:2"><div style="width:56px;height:56px;border-radius:28px;background:#C9502A;opacity:.85"></div><h3>คุมได้ที่จุดเดียว</h3><p class="t">ทุกบริการเรียกผ่าน LiteLLM gateway: key ต่อคน rate-limit และดู usage</p></div>
+</div>
+<p class="note">โมเดล 552B ที่ FP8 ใช้หน่วยความจำราว 550 GB จึงต้องกระจายหลายการ์ด และเหลือที่ให้ KV cache สำหรับผู้ใช้พร้อมกันหลายคน (ค่าประมาณ)</p>
+<aside>20 นาที ถ้ามีคนถามว่าเครื่องเรามีกี่ใบหรือรันด้วยอะไร ให้ตอบตามข้อมูลจริงของเครื่อง เรื่องนี้ยังต้องยืนยันก่อนวันสอน</aside>
+</section>
+<section id="lab-deepseek" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<p class="eyebrow">1.4 · LAB · 40 นาที</p>
+<h2>เรียก DeepSeek ของบริษัทให้ได้ก่อนพักเที่ยง</h2>
+<div style="display:grid; grid-template-columns:1fr 760px; gap:56px; flex:1;">
+<ol class="steps">
+<li>รับ API key ส่วนตัวจาก gateway แล้วใส่ใน <b>.env</b></li>
+<li>รัน <b>python3 ping.py</b> เช็กการเชื่อมต่อ</li>
+<li>เรียกด้วย OpenAI SDK โดยเปลี่ยนแค่ base_url</li>
+<li>ตั้ง Claude Code ให้ใช้ DeepSeek แล้วสั่งแก้โค้ด 1 งาน</li>
+<li>รัน <b>eval_chat.py</b> กับแชทไทย 50 เคส แล้วคุยกันว่าเคสไหนพลาด เพราะอะไร</li>
+</ol>
+<div style="display:flex; flex-direction:column; gap:20px;">
+<p class="code">DEEPSEEK_BASE_URL=https://&lt;gateway&gt;/v1<br>DEEPSEEK_API_KEY=&lt;key ของคุณ&gt;<br>DEEPSEEK_MODEL=DeepSeek-V4.1-Flash-1017</p>
+<p class="code">python3 ping.py<br>python3 eval_chat.py \<br>&#160;&#160;--model deepseek-v4.1-flash-1017</p>
+<p class="note">ใช้ชุดทดสอบจาก deepseek-lab (ฉบับไม่มี key)</p>
+</div>
+</div>
+<aside>ช่วงนี้เดินดูทุกเครื่อง คนที่เสร็จก่อนให้ลองรัน eval_slip.py กับสลิปจำลอง 30 ใบ ห้ามแจก key ผ่านแชทกลุ่ม ให้แจกทีละคน</aside>
+</section>
+<section id="which-tool" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<p class="eyebrow">เลือกเครื่องมือ</p>
+<h2>งานประจำและข้อมูลลูกค้าไป DeepSeek ก่อนเสมอ</h2>
+<table class="t">
+<tr><th style="width:22%;">เครื่องมือ</th><th style="width:34%;">เก่งเรื่อง</th><th style="width:26%;">ไม่ควรใช้กับ</th><th style="width:18%;">ค่าใช้จ่าย</th></tr>
+<tr><td><b>DeepSeek</b> (B200)</td><td>เขียน/แก้โค้ด งานซ้ำปริมาณมาก ดึงข้อมูลเป็น JSON ร่างเอกสาร</td><td>ถามความรู้ทั่วไปโดยไม่ป้อนข้อมูล</td><td>ค่าไฟ + เครื่อง</td></tr>
+<tr><td><b>Claude Code</b></td><td>วางแผน ออกแบบ debug ยาก ตรวจงาน เป็นหัวหน้าสั่งงาน</td><td>งานซ้ำจำนวนมาก (เปลืองโควตา)</td><td>Subscription</td></tr>
+<tr><td><b>Codex CLI</b></td><td>โค้ดยาก อ่านภาพหน้าจอ สร้างภาพ ความเห็นที่สอง</td><td>คำถามเล็ก ๆ ทีละข้อ (~20k token ต่อครั้ง)</td><td>โควตา ChatGPT</td></tr>
+<tr><td><b>Gemini</b></td><td>อ่าน/สรุป codebase หรือเอกสารยาว ค้นหารอบแรก</td><td>งานเขียนไฟล์สำคัญ</td><td>Subscription</td></tr>
+</table>
+<aside>ไล่ทีละแถว แล้วถามห้องว่างานที่ตัวเองทำเมื่อวานควรไปเครื่องมือไหน ให้ตอบ 2 ถึง 3 คน</aside>
+</section>
+<section id="slogan" class="grad" lang="th" data-transition="fade">
+<div class="ring" style="left:1300px; top:140px; width:480px; height:480px; border-radius:240px;"></div>
+<p class="eyebrow">ประโยคเดียวที่ต้องจำ</p>
+<h1 style="font-size:96px; width:1500px;">DeepSeek ลงมือทำ<br>Claude คิดและตรวจ<br>Codex ดูภาพและเป็นความเห็นที่สอง</h1>
+<aside>ให้ทั้งห้องพูดตามหนึ่งรอบ ประโยคนี้จะกลับมาอีกใน Module 2 ตอนแบ่งงานให้ worker</aside>
+</section>
+<section id="safety" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp9" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp9)"/></svg>
+<p class="eyebrow">กติกาความปลอดภัยและข้อมูล · 45 นาที</p>
+<h2>6 ข้อที่ทุกคนต้องทำทุกครั้ง</h2>
+<div class="grid3" style="flex:1;">
+<div class="card in" style="--i:0"><p class="n">01</p><p class="t">ห้ามใส่ API key รหัสผ่าน หรือ .env ใน prompt และห้าม commit ขึ้น git</p></div>
+<div class="card in" style="--i:1"><p class="n">02</p><p class="t">ปิดบังชื่อ เลขบัตร เบอร์ ก่อนส่งเข้าโมเดลภายนอก ตาม PDPA</p></div>
+<div class="card in" style="--i:2"><p class="n">03</p><p class="t">Worker เปิดแบบอ่านอย่างเดียวก่อน เพิ่มคำสั่งทีละตัว ไม่เปิด Bash ทั้งหมด</p></div>
+<div class="card in" style="--i:3"><p class="n">04</p><p class="t">ตรวจ Skill หรือ MCP จากภายนอกด้วย skill-inspector ก่อนติดตั้ง</p></div>
+<div class="card in" style="--i:4"><p class="n">05</p><p class="t">ตัวเลข ชื่อ ข้อกฎหมาย ต้องมีโค้ด เทสต์ หรือคนยืนยันอีกชั้น</p></div>
+<div class="card in" style="--i:5"><p class="n">06</p><p class="t">คนที่สั่ง AI เป็นเจ้าของงาน อ่าน diff ก่อน merge ทุกครั้ง</p></div>
+</div>
+<aside>ปิดท้ายด้วยแบบฝึกหัด "ใส่ AI ได้ไหม?" 8 สถานการณ์จาก ai-vibe-training (05_AI_SAFETY_WORKSHOP) ปรับเคสให้เป็นงาน Dev เช่น log ที่มีเลขบัตรประชาชน</aside>
+</section>
+<section id="m2-manager" class="c" lang="th">
+<div class="bar"></div>
+<p class="eyebrow">MODULE 2 · MANAGER-WORKER · 1 ชั่วโมง</p>
+<h2>Dev เป็นหัวหน้างาน ส่วนงานลงมือแจกให้ AI ที่เหมาะ</h2>
+<div style="position:relative; width:1664px; height:540px;">
+<div style="position:absolute; left:632px; top:0; width:400px; height:90px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:28px; font-weight:600; color:#14162B;">คุณ (Dev): วางแผน · ตรวจผล</p></div>
+<div style="position:absolute; left:582px; top:150px; width:500px; height:110px; box-sizing:border-box; background:linear-gradient(135deg, #5B4BDB, #B73A73); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;"><p style="font-family:'Prompt',Tahoma,sans-serif; font-size:30px; font-weight:600; color:#FFFDF8;">Claude Code = หัวหน้างาน</p><p style="font-size:24px; color:#FFF1EA;">แตกงาน · เขียน brief · ตรวจ diff</p></div>
+<div style="position:absolute; left:0; top:340px; width:480px; height:170px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; padding:24px 32px; display:flex; flex-direction:column; justify-content:center; gap:6px;"><p class="code" style="align-self:flex-start; padding:6px 16px; font-size:26px; border-radius:10px;">ds</p><p style="font-size:26px;"><b style="color:#14162B;">DeepSeek</b> · เขียนโค้ด แก้บั๊ก รันเทสต์</p></div>
+<div style="position:absolute; left:592px; top:340px; width:480px; height:170px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; padding:24px 32px; display:flex; flex-direction:column; justify-content:center; gap:6px;"><p class="code" style="align-self:flex-start; padding:6px 16px; font-size:26px; border-radius:10px;">agyw</p><p style="font-size:26px;"><b style="color:#14162B;">Gemini</b> · อ่านและสรุป repo หรือเอกสารยาว</p></div>
+<div style="position:absolute; left:1184px; top:340px; width:480px; height:170px; box-sizing:border-box; background:#FDFCFA; border:2px solid #C9C4E0; border-radius:20px; padding:24px 32px; display:flex; flex-direction:column; justify-content:center; gap:6px;"><p class="code" style="align-self:flex-start; padding:6px 16px; font-size:26px; border-radius:10px;">cx</p><p style="font-size:26px;"><b style="color:#14162B;">Codex</b> · โค้ดยาก อ่านและสร้างภาพ</p></div>
+<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="1" height="1" aria-hidden="true"><defs><marker id="a9440" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6C5CE7"/></marker></defs><path d="M832.0 90.0 L832.0 148.0" fill="none" stroke="#6C5CE7" stroke-width="3" marker-end="url(#a9440)"/></svg>
+<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="1" height="1" aria-hidden="true"><defs><marker id="a9440" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6C5CE7"/></marker></defs><path d="M832.0 260.0 V300.0 H240.0 V338.0" fill="none" stroke="#6C5CE7" stroke-width="3" marker-end="url(#a9440)"/></svg>
+<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="1" height="1" aria-hidden="true"><defs><marker id="a9440" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6C5CE7"/></marker></defs><path d="M832.0 260.0 L832.0 338.0" fill="none" stroke="#6C5CE7" stroke-width="3" marker-end="url(#a9440)"/></svg>
+<svg style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none" width="1" height="1" aria-hidden="true"><defs><marker id="a9440" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6C5CE7"/></marker></defs><path d="M832.0 260.0 V300.0 H1424.0 V338.0" fill="none" stroke="#6C5CE7" stroke-width="3" marker-end="url(#a9440)"/></svg>
+</div>
+<aside>ใช้ Claude-Manager (github.com/Krit03W/Claude-Manager) เป็นตัวอย่างจริง worker ทุกตัวอ่านอย่างเดียวเป็นค่าเริ่มต้น ใส่ -w ถึงแก้ไฟล์ได้ และแก้ได้เฉพาะในโฟลเดอร์ปัจจุบัน exit code 3 แปลว่าโดนบล็อกสิทธิ์ ให้แคบ brief ลง ไม่ใช่เปิดสิทธิ์กว้างขึ้น</aside>
+</section>
+<section id="brief" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<p class="eyebrow">MODULE 2 · เขียน BRIEF</p>
+<h2>Brief ที่ดีมี 4 ส่วน และบอกว่า “เสร็จ” คืออะไร</h2>
+<div style="display:grid; grid-template-columns:620px 1fr; gap:48px; flex:1;">
+<div style="display:flex; flex-direction:column; gap:18px;">
+<div class="card in" style="--i:0; flex:0; padding:16px 28px; gap:2px;"><p class="n" style="font-size:28px;">เป้าหมาย</p><p class="t">ต้องการผลอะไร ในประโยคเดียว</p></div>
+<div class="card in" style="--i:1; flex:0; padding:16px 28px; gap:2px;"><p class="n" style="font-size:28px;">ไฟล์ที่เกี่ยวข้อง</p><p class="t">ระบุ path ชัด ๆ ไม่ให้เดา</p></div>
+<div class="card in" style="--i:2; flex:0; padding:16px 28px; gap:2px;"><p class="n" style="font-size:28px;">ข้อห้าม</p><p class="t">อะไรห้ามแตะ ห้ามเปลี่ยน</p></div>
+<div class="card in" style="--i:3; flex:0; padding:16px 28px; gap:2px;"><p class="n" style="font-size:28px;">เสร็จคือ</p><p class="t">เช่น เทสต์ผ่าน และตอบสั้น ๆ</p></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:20px;">
+<p class="code">ds -w -a "Bash(python3 -m pytest:*)" \<br>"แก้ bug ยอดรวมติดลบใน cart/total.py<br>เมื่อมีส่วนลดซ้อน 2 ชั้น<br>ห้ามแก้ไฟล์อื่นนอกจาก cart/ และ tests/<br>เสร็จเมื่อ pytest tests/test_total.py ผ่าน<br>ตอบไม่เกิน 10 บรรทัด: แก้อะไร ทำไม"</p>
+<p class="note">กฎแบ่งงาน: ห้ามให้ 2 worker แก้ไฟล์เดียวกันพร้อมกัน และอ่าน diff ทุกครั้งก่อนบอกว่าเสร็จ</p>
+</div>
+</div>
+<aside>Lab 30 นาที: ติดตั้ง Claude-Manager ด้วย install.sh ชี้ ds ไปที่ gateway บริษัท สั่ง ds -w แก้บั๊ก 1 ตัวใน examples/demo-shop และสั่ง agyw สรุป repo งานจริงของตัวเองไม่เกิน 20 บรรทัด แล้วเทียบ brief กับเพื่อน</aside>
+</section>
+<section id="skills" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp12" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp12)"/></svg>
+<p class="eyebrow">MODULE 2 · SKILL</p>
+<h2>Skill คือวิธีทำงานของทีม ที่ AI ทุกตัวหยิบไปใช้ได้</h2>
+<p class="code" style="align-self:flex-start;">npx skills@latest add Krit03W/krit-engineer-skills</p>
+<div class="grid3" style="flex:1;">
+<div class="card in" style="--i:0"><h3>ทำ Product</h3><p class="t">grill-with-docs · to-spec · to-tickets · implement · tdd · code-review</p></div>
+<div class="card in" style="--i:1"><h3>เอกสารและสื่อ</h3><p class="t">report-writing · docx · pptx · diagram-design · hyperframes · genhaha</p></div>
+<div class="card in" style="--i:2"><h3>ตรวจและปลอดภัย</h3><p class="t">security-audit · skill-inspector · unslop · rag-pipeline-review</p></div>
+</div>
+<p class="note">ใช้ได้กับ Claude Code, Codex, Cursor · เขียนกติกาของ repo ไว้ใน CLAUDE.md / AGENTS.md ครั้งเดียว AI ทุกตัวอ่านตาม</p>
+<aside>สาธิตการติดตั้งสด แล้วเปิด SKILL.md ให้ดูว่าเป็นแค่ Markdown ธรรมดา เป้าหมายระยะยาวคือ repo Skill กลางของบริษัทที่ทีม fork แล้วเติมเอง</aside>
+</section>
+<section id="m6-flow" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp13" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp13)"/></svg>
+<p class="eyebrow">MODULE 6 · ทำ PRODUCT</p>
+<h2>ทุกขั้นทิ้งไฟล์หรือ issue ไว้ คนอื่นรับงานต่อได้</h2>
+<div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:20px;">
+<div class="card in" style="--i:0; padding:24px 20px;"><p class="n">1</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">grill-with-docs</p><p class="t">AI ซักจนรู้ว่าจะทำอะไร ได้ CONTEXT.md + ADR</p></div>
+<div class="card in" style="--i:1; padding:24px 20px;"><p class="n">2</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">to-spec</p><p class="t">สรุปเป็น spec พร้อม acceptance criteria</p></div>
+<div class="card in" style="--i:2; padding:24px 20px;"><p class="n">3</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">to-tickets</p><p class="t">แตกเป็น GitHub issue แบบ vertical slice</p></div>
+<div class="card in" style="--i:3; padding:24px 20px; background:#ECE9FD; border-color:#C9C1F5;"><p class="n">4</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">implement + tdd</p><p class="t">DeepSeek ทำทีละ ticket เขียนเทสต์ก่อน</p></div>
+<div class="card in" style="--i:4; padding:24px 20px; background:#FCE7DE; border-color:#F4C4B0;"><p class="n" style="color:#B2441F;">5</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">code-review</p><p class="t">Claude ตรวจ diff เทียบ spec ไม่ผ่านกลับข้อ 4</p></div>
+<div class="card in" style="--i:5; padding:24px 20px;"><p class="n">6</p><p class="t" style="color:#14162B; font-weight:600; font-size:24px;">security-audit</p><p class="t">ตรวจความปลอดภัยก่อนส่งลูกค้า</p></div>
+</div>
+<p class="note">งานใหญ่ที่ยังไม่ชัด เริ่มด้วย wayfinder · ไอเดียที่ต้องพิสูจน์ใช้ prototype · backlog หลาย ticket ใช้ work-on-issues</p>
+<aside>เน้นว่านี่คือสิ่งที่ต่างจาก vibe coding: ทุกขั้นมีหลักฐานเป็นไฟล์หรือ issue ข้อ 4 ใช้ DeepSeek เพราะเป็นงานปริมาณมาก ข้อ 5 ใช้ Claude เพราะต้องคิดและตรวจ Skill เฉพาะทางที่ทีมใช้บ่อย: line-messaging-api, mcp-server-scaffold, rag-pipeline-review</aside>
+</section>
+<section id="lab-product" class="dark c" lang="th">
+<div class="glow" style="left:1280px; top:420px; width:520px; height:520px; border-radius:260px; opacity:0.25;"></div>
+<div class="bar"></div>
+<p class="eyebrow">MODULE 6 · LAB กลุ่ม · 1 ชั่วโมง</p>
+<h2>จากฟีเจอร์จริง 1 อย่าง ไปถึง ticket ที่ review แล้ว</h2>
+<ol class="steps" style="color:#DCD9F2; font-size:34px; width:1300px;">
+<li>แบ่งกลุ่ม 2–3 คน เลือกฟีเจอร์เล็กจากงานจริงของบริษัท 1 อย่าง</li>
+<li>เดินข้อ 1–3 ให้ได้ issue อย่างน้อย 3 ใบบน GitHub</li>
+<li>ให้ DeepSeek implement 1 ticket แบบ TDD</li>
+<li>ให้ Claude review แล้วแก้จนผ่าน</li>
+<li>นำเสนอกลุ่มละ 3 นาที: spec, issue, diff, ผลเทสต์</li>
+</ol>
+<aside>เดินดูทุกกลุ่ม กลุ่มที่ติดตรง grill-with-docs ให้ตอบคำถามของ AI สั้น ๆ แล้วไปต่อ อย่าให้ติดเกิน 15 นาที เก็บเวลา 16.00 ถึง 16.30 ไว้นำเสนอ</aside>
+</section>
+<section id="day2-divider" class="grad" lang="th" data-transition="fade">
+<div class="ring" style="left:1240px; top:160px; width:540px; height:540px; border-radius:270px;"></div>
+<div class="ring" style="left:1480px; top:600px; width:280px; height:280px; border-radius:140px;"></div>
+<p class="eyebrow">วันที่ 2</p>
+<h1 style="width:1150px;">เอกสาร สไลด์ เว็บ และคลิป</h1>
+<p class="lead" style="width:1000px; color:#FFF1EA;">ใช้ AI กับงานที่ Dev ต้องส่งทุกโครงการ นอกเหนือจากโค้ด</p>
+<aside>ทวนเมื่อวานใน 5 นาที: ถามว่าใครใช้ DeepSeek ต่อเมื่อคืนบ้าง และติดอะไร</aside>
+</section>
+<section id="m3-docs" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<p class="eyebrow">MODULE 3 · เอกสาร DEV และรายงาน · 75 นาที</p>
+<h2>AI ทำเอกสารทั้งเล่ม คนตรวจแค่เนื้อหา</h2>
+<table class="t" style="font-size:28px;">
+<tr><th style="width:34%;">งานเอกสาร</th><th style="width:30%;">Skill / เครื่องมือ</th><th style="width:36%;">ผลลัพธ์</th></tr>
+<tr><td>รายงานส่งมอบงวดงาน, ความก้าวหน้า, Test report</td><td><b>report-writing</b></td><td>PDF A4 มีปก สารบัญ Gantt เลขหน้าอัตโนมัติ</td></tr>
+<tr><td>เอกสารสถาปัตยกรรมระบบ</td><td>Claude Code + <b>diagram-design</b></td><td>Markdown + แผนภาพ SVG/PNG</td></tr>
+<tr><td>Spec และ ADR ก่อนเริ่มงาน</td><td><b>grill-with-docs</b> → <b>to-spec</b></td><td>CONTEXT.md, ADR, spec</td></tr>
+<tr><td>เอกสาร Word / Excel ให้ลูกค้า</td><td><b>docx</b>, <b>xlsx</b></td><td>ไฟล์ .docx / .xlsx</td></tr>
+<tr><td>ข้อมูลจำลองสำหรับเดโม/UAT</td><td>DeepSeek</td><td>Markdown / JSON ตามโครงข้อมูลจริง</td></tr>
+<tr><td>เอกสาร API</td><td><b>postman:api-documentation</b></td><td>เอกสารจาก collection หรือ OpenAPI</td></tr>
+</table>
+<aside>ยกตัวอย่างงานจริง: เอกสารส่งมอบงานงวดที่ 1 ถึง 2 ของโครงการ 20m, ModelHarbor-System-Architecture.md และตัวอย่างข้อมูลจำลอง Mind AI Lab 45 นาที: ให้ DeepSeek อ่าน repo ของตัวเองแล้วเขียน README กับเอกสารสถาปัตยกรรม 1 หน้า ใช้ report-writing ทำรายงานความก้าวหน้าจาก commit log และ issue แล้วให้เพื่อนตรวจตัวเลข ชื่อ วันที่</aside>
+</section>
+<section id="m4-slides" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp20" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp20)"/></svg>
+<p class="eyebrow">MODULE 4 · สไลด์ · 45 นาที</p>
+<h2>เลือกเครื่องมือตามปลายทางของสไลด์</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="card in" style="--i:0"><div class="tick"></div><h3>.pptx ส่งลูกค้า</h3><p class="t">Skill <b>pptx</b> + <b>theme-factory</b> เมื่อลูกค้าต้องแก้ต่อเอง</p></div>
+<div class="card in" style="--i:1"><div class="tick"></div><h3>Canva</h3><p class="t">Claude สร้างและแก้ design ผ่าน Canva MCP ตาม brand kit ทีมอื่นแก้ต่อใน Canva</p></div>
+<div class="card in" style="--i:2"><div class="tick"></div><h3>Figma</h3><p class="t">Figma MCP ดึง frame และ component มาทำสไลด์ให้ตรงกับ UI จริง</p></div>
+<div class="card in" style="--i:3"><div class="tick"></div><h3>สไลด์เว็บ</h3><p class="t">Claude Artifacts หรือ hyperframes:slideshow แชร์ลิงก์ได้ ดาวน์โหลดเป็น .pptx/PDF</p></div>
+</div>
+<p class="lead" style="font-size:30px;">หลัก: เขียนโครงเรื่อง 1 ประโยคต่อสไลด์ก่อน แล้วค่อยสั่งทำ และสั่ง “แก้เฉพาะจุด” แทนสั่งใหม่ทั้งชุด</p>
+<aside>สไลด์ชุดนี้ก็ทำแบบนี้: ทำจากเอกสารหลักสูตรแล้วแก้ต่อเป็นจุด ๆ Lab 30 นาที: เอารายงานจาก Module 3 มาทำสไลด์สรุปผู้บริหาร 8 หน้า ส่งต่อเข้า Canva ปรับตาม brand kit NTI และลองเอา frame จาก Figma มาใส่ ต้องเปิดสิทธิ์ Canva และ Figma connector ก่อนวันอบรม</aside>
+</section>
+<section id="m7-web" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<p class="eyebrow">MODULE 7 · ทำเว็บไซต์ · 45 นาที</p>
+<h2>เว็บที่ไม่ดูเหมือน AI ทำ และขึ้นออนไลน์ในชั่วโมงเดียว</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;">
+<ol class="steps">
+<li><b>Design ก่อน:</b> Figma MCP ดึง frame หรือ frontend-design กำหนดทิศทาง</li>
+<li><b>สร้าง:</b> Next.js โดย DeepSeek เขียน Claude ดูโครงสร้าง</li>
+<li><b>unslop:</b> ไล่แก้ระยะห่าง สี ไอคอน คำ ฟอนต์</li>
+<li><b>ตรวจ:</b> เปิดดูทั้ง mobile และ desktop</li>
+<li><b>Deploy:</b> Vercel สำหรับเดโม หรือ Nginx + Certbot + Cloudflare บน server บริษัท</li>
+</ol>
+<div class="card" style="background:#14162B; border-color:#14162B; gap:20px;">
+<h3 style="color:#F7F6F2;">หน้าตาแบบ AI ที่ต้องเลี่ยง</h3>
+<p class="t" style="color:#C9C6E3;">ไล่สีม่วง · การ์ดเรืองแสง · ตัวหนังสือไล่สี · emoji เป็น label · ป้าย “New ✨” · จุดกะพริบ · ระยะห่างไม่เท่ากัน</p>
+<p class="t" style="color:#F2A88C;">unslop แก้ตามลำดับ: spacing → สี → ไอคอน → คำ → ฟอนต์ → layout</p>
+</div>
+</div>
+<aside>ตัวอย่างเว็บที่ทีมเคยทำ: NTI iframe และ test-iframe (Next.js), peahack frontend, TasteSwipe Lab: สั่งทำหน้า landing ของ Product จาก Module 6 รัน unslop เทียบก่อนหลัง แล้ว deploy ขึ้น subdomain ทดสอบ เปิดดูจากมือถือ</aside>
+</section>
+<section id="m5-video" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<svg class="dots" viewBox="0 0 220 120" width="220" height="120" data-alt="decorative"><defs><pattern id="dp22" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#6C5CE7"/></pattern></defs><rect width="220" height="120" fill="url(#dp22)"/></svg>
+<p class="eyebrow">MODULE 5 · ทำคลิปวิดีโอ · 75 นาที</p>
+<h2>คลิปคือโค้ดที่ render เป็นวิดีโอ</h2>
+<div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:20px;">
+<div class="card in" style="--i:0; padding:24px 22px;"><p class="n">บท</p><p class="t">DeepSeek เขียนบท hook ซับ และ prompt ภาพ</p></div>
+<div class="card in" style="--i:1; padding:24px 22px;"><p class="n">เสียง</p><p class="t">edge-tts (ฟรี) หรือ ElevenLabs</p></div>
+<div class="card in" style="--i:2; padding:24px 22px;"><p class="n">ภาพ</p><p class="t">หน้าจอระบบจริง ภาพจาก Codex หรือ Google Flow</p></div>
+<div class="card in" style="--i:3; padding:24px 22px; background:#ECE9FD; border-color:#C9C1F5;"><p class="n">ฉาก</p><p class="t">HyperFrames + registry ~450 block สำเร็จรูป</p></div>
+<div class="card in" style="--i:4; padding:24px 22px;"><p class="n">ตรวจ</p><p class="t">AI ดูเฟรมที่ render แล้ว คนดูรอบสุดท้าย</p></div>
+</div>
+<div class="row" style="flex-wrap:wrap; gap:14px;">
+<p class="pill">product-video · เปิดตัวฟีเจอร์</p>
+<p class="pill">genhaha-lesson · คลิปสอน</p>
+<p class="pill">genhaha-presenter-explainer · มีพิธีกร</p>
+<p class="pill">genhaha-free-style · สีแบรนด์</p>
+<p class="pill">genhaha-three-3d · ฉาก 3D</p>
+<p class="pill">hyperframes:figma · จาก Figma</p>
+</div>
+<p class="note">มาตรฐานไฟล์: render 1080p ขึ้นไปเสมอ · แนวตั้ง 1080×1920 · แนวนอน 1920×1080</p>
+<aside>DeepSeek ทำได้แค่ส่วน “สมอง” สร้างภาพหรือเสียงเองไม่ได้ Lab 45 นาที: เขียนบทคลิป 45 วินาทีอธิบายฟีเจอร์ของระบบที่ตัวเองดูแล ทำเสียงด้วย edge-tts ประกอบฉากด้วย genhaha-presenter-explainer ใส่ภาพหน้าจอจริง render เป็น MP4 1080p แล้วเปิดดูกันทั้งห้อง</aside>
+</section>
+<section id="after" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<p class="eyebrow">หลังอบรม</p>
+<h2>2 สัปดาห์ต่อจากนี้ ทุกคนใช้ AI กับงานจริง 1 ชิ้น</h2>
+<div class="grid3" style="flex:1;">
+<div class="card in" style="--i:0"><div style="width:56px;height:56px;border-radius:28px;background:#6C5CE7;opacity:.85"></div><h3>เลือกงาน 1 ชิ้น</h3><p class="t">งานที่ต้องทำอยู่แล้วใน 2 สัปดาห์ เขียนแผนว่าส่วนไหนให้ AI ทำ</p></div>
+<div class="card in" style="--i:1"><div style="width:56px;height:56px;border-radius:28px;background:#D9467F;opacity:.85"></div><h3>เช็กอินทุกสัปดาห์</h3><p class="t">30 นาที ดูงานที่ทำด้วย AI ติดตรงไหน brief แบบไหนได้ผล</p></div>
+<div class="card in" style="--i:2"><div style="width:56px;height:56px;border-radius:28px;background:#C9502A;opacity:.85"></div><h3>เติม Skill กลาง</h3><p class="t">วิธีทำงานที่ได้ผล เขียนเป็น SKILL.md เก็บเข้า repo กลางของบริษัท</p></div>
+</div>
+<aside>ช่วง 14.30 ถึง 15.30 ของวันที่ 2 ให้แต่ละคนเขียนแผนนี้ลงกระดาษหรือ issue แล้วนัดเช็กอินครั้งแรกก่อนออกจากห้อง</aside>
+</section>
+<section id="closing" class="dark" lang="th" style="justify-content:center;">
+<div class="glow"></div>
+<div class="ring"></div>
+<div class="bar"></div>
+<p class="eyebrow">ถาม-ตอบ</p>
+<h1 style="width:1100px;">เริ่มจาก DeepSeek ตรวจด้วยคน</h1>
+<div style="display:flex; flex-direction:column; gap:12px; width:1050px;">
+<p style="font-size:28px; color:#C9C6E3;"><a style="color:#F2A88C;" href="https://github.com/Krit03W/krit-engineer-skills">github.com/Krit03W/krit-engineer-skills</a> · ชุด Skill ทำ Product</p>
+<p style="font-size:28px; color:#C9C6E3;"><a style="color:#F2A88C;" href="https://github.com/Krit03W/Claude-Manager">github.com/Krit03W/Claude-Manager</a> · ให้ Claude สั่งงาน worker</p>
+<p style="font-size:28px; color:#C9C6E3;"><a style="color:#F2A88C;" href="https://github.com/Krit03W/ai-vibe-training">github.com/Krit03W/ai-vibe-training</a> · คู่มือ Workshop และ Safety</p>
+</div>
+<aside>แจกลิงก์ทั้งสามและคู่มือ Lab ปิดด้วยการถามว่าแต่ละคนจะใช้ AI กับงานไหนเป็นชิ้นแรก</aside>
+</section>
+</body></html>

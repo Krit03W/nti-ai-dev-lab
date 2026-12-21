@@ -1,0 +1,21 @@
+<section id="lab-deepseek" class="c" lang="th">
+<div class="bar"></div>
+<div class="corner"></div>
+<p class="eyebrow">1.4 · LAB · 40 นาที</p>
+<h2>เรียก DeepSeek ของบริษัทให้ได้ก่อนพักเที่ยง</h2>
+<div style="display:grid; grid-template-columns:1fr 760px; gap:56px; flex:1;">
+<ol class="steps">
+<li>รับ API key ส่วนตัวจาก gateway แล้วใส่ใน <b>.env</b></li>
+<li>รัน <b>python3 ping.py</b> เช็กการเชื่อมต่อ</li>
+<li>เรียกด้วย OpenAI SDK โดยเปลี่ยนแค่ base_url</li>
+<li>ตั้ง Claude Code ให้ใช้ DeepSeek แล้วสั่งแก้โค้ด 1 งาน</li>
+<li>รัน <b>eval_chat.py</b> กับแชทไทย 50 เคส แล้วคุยกันว่าเคสไหนพลาด เพราะอะไร</li>
+</ol>
+<div style="display:flex; flex-direction:column; gap:20px;">
+<p class="code">DEEPSEEK_BASE_URL=https://&lt;gateway&gt;/v1<br>DEEPSEEK_API_KEY=&lt;key ของคุณ&gt;<br>DEEPSEEK_MODEL=DeepSeek-V4.1-Flash-1017</p>
+<p class="code">python3 ping.py<br>python3 eval_chat.py \<br>&#160;&#160;--model deepseek-v4.1-flash-1017</p>
+<p class="note">ใช้ชุดทดสอบจาก deepseek-lab (ฉบับไม่มี key)</p>
+</div>
+</div>
+<aside>ช่วงนี้เดินดูทุกเครื่อง คนที่เสร็จก่อนให้ลองรัน eval_slip.py กับสลิปจำลอง 30 ใบ ห้ามแจก key ผ่านแชทกลุ่ม ให้แจกทีละคน</aside>
+</section>
